@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>ابو حج للعطور | Abo Haj Perfumes — الموقع الكامل</title>
+  <meta name="description" content="اب للعطور — متجر عطور راقٍ يقدم عطوراً شرقية وغربية، بخور، وزيوت عطرية. توصيل داخل وخارج الخرطوم. الدفع عند الاستلام وتحويلات بنكية.">
+  <meta name="theme-color" content="#0a0a0a">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --gold:#C9A24A;
+      --gold-2:#B38936;
+      --black:#0a0a0a;
+      --muted:#6b6b6b;
+      --white:#ffffff;
+      --glass: rgba(255,255,255,0.06);
+      --max-width:1100px;
+      --radius:14px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;font-family:'Cairo',system-ui,Arial,sans-serif;background:linear-gradient(180deg,#fff,#fbfbfb);color:var(--black);}
+    a{color:inherit}
+
+    /* Header */
+    header{position:sticky;top:0;z-index:1000;background:linear-gradient(90deg,var(--black),#111);color:var(--white);padding:14px 16px;backdrop-filter: blur(6px)}
+    .nav-inner{max-width:var(--max-width);margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px}
+    .brand{display:flex;align-items:center;gap:12px}
+    .brand svg{height:44px}
+    .brand small{display:block;font-size:12px;color:var(--gold)}
+    nav{display:flex;gap:12px;align-items:center}
+    nav a{color:var(--white);text-decoration:none;padding:8px 10px;border-radius:10px;font-weight:600}
+    nav a:hover{background:rgba(255,255,255,0.04)}
+    .actions{display:flex;gap:8px;align-items:center}
+    .icon-btn{background:transparent;border:1px solid rgba(255,255,255,0.06);padding:8px;border-radius:10px;color:var(--white);cursor:pointer}
+
+    /* Hero */
+    .hero{max-width:var(--max-width);margin:22px auto;padding:34px;border-radius:18px;display:grid;grid-template-columns:1fr 420px;gap:20px;align-items:center}
+    .hero-left{padding:8px}
+    .hero h1{font-size:34px;margin:0 0 8px;color:var(--black)}
+    .hero p.lead{margin:0 0 16px;color:var(--muted)}
+    .hero-cta{display:flex;gap:12px;align-items:center}
+    .btn-primary{background:var(--gold);border:none;color:var(--black);padding:12px 18px;border-radius:12px;font-weight:700;cursor:pointer}
+    .btn-ghost{background:transparent;border:1px solid #eee;color:#111;padding:10px 14px;border-radius:12px;cursor:pointer}
+
+    .hero-right{background-image:url('https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?auto=format&fit=crop&w=1200&q=80');background-size:cover;background-position:center;border-radius:12px;height:320px;box-shadow:0 12px 40px rgba(10,10,10,.08);position:relative;overflow:hidden}
+    .hero-right::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.08),rgba(0,0,0,.18));}
+
+    /* Sections */
+    .section{max-width:var(--max-width);margin:30px auto;padding:0 16px}
+    .section h2{text-align:center;margin-bottom:18px;font-size:24px}
+
+    /* Product Grid */
+    .products-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+    .card{background:var(--white);border-radius:var(--radius);overflow:hidden;box-shadow:0 12px 30px rgba(10,10,10,.06);transition:transform .35s,box-shadow .35s;position:relative}
+    .card:hover{transform:translateY(-8px);box-shadow:0 18px 40px rgba(10,10,10,.09)}
+    .card .media{height:280px;overflow:hidden}
+    .card img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s}
+    .card:hover img{transform:scale(1.06)}
+    .card-body{padding:14px}
+    .card h3{margin:0;font-size:18px}
+    .price{margin-top:8px;font-weight:700;color:var(--gold-2)}
+    .add-btn{margin-top:12px;background:var(--black);color:var(--white);border:none;padding:10px 12px;border-radius:10px;cursor:pointer}
+
+    /* Badges */
+    .badge{position:absolute;left:12px;top:12px;background:linear-gradient(90deg,var(--gold),var(--gold-2));color:var(--black);padding:6px 10px;border-radius:999px;font-weight:700}
+
+    /* Modal / Drawer */
+    .drawer{position:fixed;top:0;right:0;height:100%;width:360px;background:var(--white);box-shadow:-20px 0 60px rgba(10,10,10,.15);transform:translateX(110%);transition:transform .4s;z-index:1200;padding:20px}
+    .drawer.open{transform:translateX(0)}
+    .drawer h3{margin-top:0}
+    .cart-item{display:flex;gap:10px;align-items:center;margin-bottom:12px}
+    .cart-item img{width:64px;height:64px;object-fit:cover;border-radius:8px}
+    .cart-footer{position:absolute;bottom:20px;left:20px;right:20px}
+
+    /* Contact form & about */
+    .about{display:flex;gap:20px;align-items:center;flex-wrap:wrap}
+    .about img{width:400px;border-radius:12px;box-shadow:0 12px 30px rgba(10,10,10,.06)}
+    form.contact{max-width:640px;margin:auto;background:var(--white);padding:18px;border-radius:12px;box-shadow:0 12px 30px rgba(10,10,10,.04)}
+    .row{display:flex;gap:10px}
+    input,textarea,select{width:100%;padding:12px;border:1px solid #e6e6e6;border-radius:10px;font-size:14px}
+    .muted{color:var(--muted)}
+
+    /* Footer */
+    footer{background:linear-gradient(180deg,#0a0a0a,#111);color:var(--white);padding:40px 16px}
+    .footer-inner{max-width:var(--max-width);margin:0 auto;display:grid;grid-template-columns:1fr 1fr 1fr;gap:20px}
+    .footer h4{color:var(--gold)}
+    .small{font-size:13px;color:#bbb}
+
+    /* Responsive */
+    @media(max-width:900px){
+      .hero{grid-template-columns:1fr;}
+      .about img{width:100%}
+      .footer-inner{grid-template-columns:1fr}
+      .drawer{width:100%}
+    }
+
+    /* Tiny animations */
+    .fade-up{opacity:0;transform:translateY(8px);animation:fadeUp .6s ease forwards}
+    @keyframes fadeUp{to{opacity:1;transform:none}}
+
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav-inner">
+      <div class="brand">
+        <!-- Minimal gold monogram -->
+        <svg viewBox="0 0 120 40" xmlns="http://www.w3.org/2000/svg"><rect width="120" height="40" rx="8" fill="var(--white)" opacity="0"/><text x="16" y="28" font-family="Cairo, serif" font-size="26" font-weight="700" fill="var(--gold)">اب</text><text x="58" y="28" font-family="Cairo, sans-serif" font-size="12" fill="#fff">&nbsp;Ab Perfumes</text></svg>
+        <div>
+          <div style="font-weight:700">ابو حج للعطور</div>
+          <small>Ab Perfumes</small>
+        </div>
+      </div>
+
+      <nav>
+        <a href="#home">الرئيسية</a>
+        <a href="#products">المنتجات</a>
+        <a href="#about">من نحن</a>
+        <a href="#contact">تواصل</a>
+      </nav>
+
+      <div class="actions">
+        <button class="icon-btn" id="langBtn" title="تبديل اللغة">ع/EN</button>
+        <button class="icon-btn" id="cartBtn" aria-label="عربة التسوق">🛒 <span id="cartCount" style="margin-inline-start:8px;font-weight:700">0</span></button>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero" id="home">
+    <div class="hero-left">
+      <h1>اب للعطور — نفحات تُحكى</h1>
+      <p class="lead">مختصون في العطور الشرقية والغربية والبخور والزيوت العطرية. جودة، أصالة، وتوصيل سريع داخل وخارج الخرطوم.</p>
+      <div class="hero-cta">
+        <button class="btn-primary" onclick="document.getElementById('products').scrollIntoView({behavior:'smooth'})">تسوق الآن</button>
+        <button class="btn-ghost" onclick="openContact()">تواصل معنا</button>
+      </div>
+      <div style="margin-top:16px;color:var(--muted);font-size:14px">طرق الدفع: الدفع عند الاستلام • تحويل رصيد/بنك</div>
+    </div>
+    <div class="hero-right" role="img" aria-label="صورة هيرو"></div>
+  </section>
+
+  <!-- PRODUCTS -->
+  <section class="section" id="products">
+    <h2>منتجاتنا المميزة</h2>
+    <div class="products-grid" id="productsGrid">
+      <!-- JS will populate products for easier editing -->
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="section about" id="about">
+    <img src="https://images.unsplash.com/photo-1524777312-6a0f3f5b0f2d?auto=format&fit=crop&w=900&q=80" alt="ورشة العطور">
+    <div class="about-text">
+      <h2>من نحن</h2>
+      <p>اب للعطور علامة تهتم باختيار أفضل الروائح والماركات المحلية والعالمية. نقدم تجربة شراء سهلة، تغليف فاخر، وخدمة عملاء سريعة.</p>
+      <ul class="small">
+        <li>تغليف هدايا مجاني عند الطلب</li>
+        <li>شحن داخل الخرطوم وخارجه</li>
+        <li>ضمان جودة الأصلي</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="section" id="contact">
+    <h2>تواصل معنا</h2>
+    <form class="contact" id="contactForm" onsubmit="submitContact(event)">
+      <div class="row">
+        <input type="text" id="cname" placeholder="الاسم" required>
+        <input type="tel" id="cphone" placeholder="رقم الهاتف (واتساب)" required>
+      </div>
+      <input type="email" id="cemail" placeholder="البريد الإلكتروني (اختياري)">
+      <textarea id="cmsg" rows="5" placeholder="رسالتك" required></textarea>
+      <div style="display:flex;gap:10px;align-items:center">
+        <select id="region">
+          <option value="kh">الخرطوم - توصيل سريع</option>
+          <option value="outside">خارج الخرطوم</option>
+        </select>
+        <button class="btn-primary" type="submit">إرسال</button>
+      </div>
+      <div id="contactStatus" class="muted" style="margin-top:10px"></div>
+    </form>
+  </section>
+
+  <!-- CART DRAWER -->
+  <aside class="drawer" id="cartDrawer" aria-hidden="true">
+    <h3>عربة التسوق</h3>
+    <div id="cartItems"></div>
+    <div class="cart-footer">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+        <div class="muted">المجموع</div>
+        <div id="cartTotal" style="font-weight:800;font-size:18px">0 SDG</div>
+      </div>
+      <button class="btn-primary" onclick="checkout()">الدفع</button>
+      <button class="btn-ghost" style="margin-top:8px" onclick="closeCart()">متابعة التسوق</button>
+    </div>
+  </aside>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-inner">
+      <div>
+        <h4>اب للعطور</h4>
+        <p class="small">الخرطوم — توصيل داخل وخارج الخرطوم</p>
+        <p class="small">واتساب: <a href="https://wa.me/249XXXXXXXXX" style="color:var(--gold)">+249 XXXXXXXXX</a></p>
+      </div>
+      <div>
+        <h4>روابط</h4>
+        <a href="#products">المنتجات</a>
+        <a href="#about">من نحن</a>
+        <a href="#contact">تواصل</a>
+      </div>
+      <div>
+        <h4>طرق الدفع</h4>
+        <p class="small">الدفع عند الاستلام • تحويل رصيد/بنك</p>
+        <p class="small">التوصيل داخل الخرطوم وخارجه</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    /* Sample product data */
+    const products = [
+      {id:1,title:'عود الملك',desc:'عطر شرقي فاخر بقاعدة عود عميقة',price:2500,cat:'رجالي',img:'https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=900&q=80'},
+      {id:2,title:'نسمة ورد',desc:'عطر نسائي زهري غني ومميز',price:1800,cat:'نسائي',img:'https://images.unsplash.com/photo-1585386959984-a4155222eb63?auto=format&fit=crop&w=900&q=80'},
+      {id:3,title:'بخور العود',desc:'بخور أصلي تركيب خاص',price:1000,cat:'بخور',img:'https://images.unsplash.com/photo-1616627561894-175a394a0a89?auto=format&fit=crop&w=900&q=80'},
+      {id:4,title:'زيت المسك',desc:'زيوت عطرية نقية للاستخدام المباشر',price:700,cat:'زيوت',img:'https://images.unsplash.com/photo-1627308595229-7830a5c91f9f?auto=format&fit=crop&w=900&q=80'}
+    ];
+
+    const productsGrid = document.getElementById('productsGrid');
+    const cartBtn = document.getElementById('cartBtn');
+    const cartDrawer = document.getElementById('cartDrawer');
+    const cartItemsContainer = document.getElementById('cartItems');
+    const cartCount = document.getElementById('cartCount');
+    const cartTotalEl = document.getElementById('cartTotal');
+
+    let cart = JSON.parse(localStorage.getItem('ab_cart')||'[]');
+
+    function renderProducts(){
+      productsGrid.innerHTML='';
+      products.forEach(p=>{
+        const el = document.createElement('article'); el.className='card fade-up';
+        el.innerHTML = `
+          <div class="media"><img src="${p.img}" alt="${p.title}"></div>
+          <div class="card-body">
+            <div class="badge">${p.cat}</div>
+            <h3>${p.title}</h3>
+            <p class="small">${p.desc}</p>
+            <div class="price">${p.price} SDG</div>
+            <button class="add-btn" onclick="addToCart(${p.id})">أضف إلى العربة</button>
+          </div>`;
+        productsGrid.appendChild(el);
+      });
+    }
+
+    function saveCart(){ localStorage.setItem('ab_cart',JSON.stringify(cart)); updateCartUI(); }
+
+    function addToCart(id){
+      const p = products.find(x=>x.id===id); if(!p) return;
+      const found = cart.find(c=>c.id===id);
+      if(found) found.qty++; else cart.push({id:p.id,title:p.title,price:p.price,img:p.img,qty:1});
+      saveCart(); animateCartButton();
+    }
+
+    function animateCartButton(){ cartBtn.animate([{transform:'scale(1)'},{transform:'scale(1.06)'},{transform:'scale(1)'}],{duration:300}); }
+
+    function updateCartUI(){
+      cartItemsContainer.innerHTML='';
+      let total=0;let count=0;
+      cart.forEach(item=>{
+        total+=item.price*item.qty; count+=item.qty;
+        const div = document.createElement('div'); div.className='cart-item';
+        div.innerHTML = `<img src="${item.img}" alt=""><div style="flex:1"><div style="font-weight:700">${item.title}</div><div class="small">${item.qty} × ${item.price} SDG</div></div><div style="text-align:right"><button onclick="changeQty(${item.id},1)">+</button><br><button onclick="changeQty(${item.id},-1)">-</button></div>`;
+        cartItemsContainer.appendChild(div);
+      });
+      cartCount.textContent = count;
+      cartTotalEl.textContent = total + ' SDG';
+      if(cart.length===0) cartItemsContainer.innerHTML='<div class="small">العربة فارغة</div>';
+    }
+
+    function changeQty(id,delta){
+      const it = cart.find(c=>c.id===id); if(!it) return; it.qty += delta; if(it.qty<=0) cart = cart.filter(c=>c.id!==id); saveCart(); }
+
+    function openCart(){ cartDrawer.classList.add('open'); cartDrawer.setAttribute('aria-hidden','false'); }
+    function closeCart(){ cartDrawer.classList.remove('open'); cartDrawer.setAttribute('aria-hidden','true'); }
+
+    cartBtn.addEventListener('click',()=>{ openCart(); });
+
+    function checkout(){
+      if(cart.length===0){ alert('العربة فارغة'); return; }
+      // simulate checkout modal
+      const method = confirm('الدفع عند الاستلام؟ اضغط موافق للدفع عند الاستلام، إلغاء لعرض خيارات أخرى');
+      if(method){ alert('تم تثبيت الطلب. سيتواصل معك فريقنا عبر واتساب للتأكيد.'); cart = []; saveCart(); closeCart(); }
+      else{ alert('يرجى التواصل عبر الواتساب لإتمام الدفع البنكي.'); }
+    }
+
+    // contact form
+    function submitContact(e){ e.preventDefault(); document.getElementById('contactStatus').textContent='جارٍ الإرسال...'; setTimeout(()=>{ document.getElementById('contactStatus').textContent='تم الإرسال! سنرد خلال 24 ساعة (تجريبي).'; document.getElementById('contactForm').reset(); },900); }
+
+    // language toggle (simple)
+    const langBtn = document.getElementById('langBtn'); let isEn=false;
+    langBtn.addEventListener('click',()=>{
+      isEn = !isEn; if(isEn){ document.documentElement.lang='en'; document.documentElement.dir='ltr'; document.querySelectorAll('[dir=rtl]').forEach(n=>n.dir='ltr'); translateToEN(); } else { document.documentElement.lang='ar'; document.documentElement.dir='rtl'; translateToAR(); }
+    });
+
+    function translateToEN(){ document.querySelector('h1').textContent='Ab Perfumes — Scents that tell a story'; document.querySelector('.lead').textContent='Premium Arabic & Western perfumes, bakhoor and oils. Fast delivery.'; document.querySelectorAll('nav a')[0].textContent='Home'; document.querySelectorAll('nav a')[1].textContent='Products'; document.querySelectorAll('nav a')[2].textContent='About'; document.querySelectorAll('nav a')[3].textContent='Contact'; }
+    function translateToAR(){ document.querySelector('h1').textContent='اب للعطور — نفحات تُحكى'; document.querySelector('.lead').textContent='مختصون في العطور الشرقية والغربية والبخور والزيوت العطرية. جودة، أصالة، وتوصيل سريع داخل وخارج الخرطوم.'; document.querySelectorAll('nav a')[0].textContent='الرئيسية'; document.querySelectorAll('nav a')[1].textContent='المنتجات'; document.querySelectorAll('nav a')[2].textContent='من نحن'; document.querySelectorAll('nav a')[3].textContent='تواصل'; }
+
+    function openContact(){ document.getElementById('contact').scrollIntoView({behavior:'smooth'}); document.getElementById('cname').focus(); }
+
+    // init
+    renderProducts(); updateCartUI();
+
+    // tiny UX: close drawer when clicking outside
+    document.addEventListener('click', (e)=>{ if(!cartDrawer.contains(e.target) && !cartBtn.contains(e.target)) closeCart(); });
+
+  </script>
+</body>
+</html>
